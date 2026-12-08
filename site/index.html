@@ -288,15 +288,36 @@ const hold = () => { st.style.minHeight = ''; const c = st.cloneNode(false); c.t
 new ResizeObserver(hold).observe(st.parentNode);
 document.fonts && document.fonts.ready.then(hold);
 const chips = [...document.querySelectorAll('.vc')];
-chips.forEach(b => b.addEventListener('click', () => {
-  const v = +b.dataset.v;
-  chips.forEach(x => x.setAttribute('aria-pressed', x === b));
+const show = (v, announce) => {
+  chips.forEach((x, i) => x.setAttribute('aria-pressed', i === v));
   st.classList.remove('run');
   st.innerHTML = markup(v);
-  note.textContent = (v ? `${names[v]}, changed from version ${v}: ` : `${names[0]}: `) + versions[v];
+  if (announce) note.textContent = (v ? `${names[v]}, changed from version ${v}: ` : `${names[0]}: `) + versions[v];
   void st.offsetWidth;
   requestAnimationFrame(() => st.classList.add('run'));
-}));
+};
+let timer = 0;
+chips.forEach(b => b.addEventListener('click', () => { clearTimeout(timer); timer = -1; show(+b.dataset.v, true); }));
+
+/* on arrival the headline writes itself: v1, then v2, then today (about 5 s, once).
+   A tap on any chip stops it; reduced motion keeps today's text as it is. */
+if (!reduce.matches) {
+  const READ = [800, 1400]; // pause after v1, after v2
+  chips.forEach((x, i) => x.setAttribute('aria-pressed', i === 0));
+  st.innerHTML = markup(0); // words start hidden, so today's text never flashes first
+  const play = v => {
+    if (timer === -1) return;
+    show(v, false);
+    if (v === 2) return;
+    const last = [...st.querySelectorAll('ins')].pop();
+    const reveal = (last ? parseFloat(last.style.transitionDelay) : 0) + 420;
+    timer = setTimeout(() => play(v + 1), reveal + READ[v]);
+  };
+  const start = () => document.hidden
+    ? document.addEventListener('visibilitychange', () => play(0), { once: true })
+    : play(0);
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 700))]).then(start);
+}
 
 /* contact */
 const met = new URLSearchParams(location.search).get('met') === '9dec';
