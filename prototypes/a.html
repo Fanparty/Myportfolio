@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balaji Boga · Chief Technical Architect, Conquer Technologies</title>
+<meta name="description" content="I lead the team building Conquer's in-house technology ecosystem. Computer vision at Carnegie Mellon, AI at Meta, and now the software a business runs on.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Balaji Boga">
+<meta property="og:description" content="Chief Technical Architect, Conquer Technologies. I lead the team building Conquer's in-house technology ecosystem.">
+<!--SITE_META-->
+<link rel="preload" href="assets/fonts/archivo-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Balaji Boga","jobTitle":"Chief Technical Architect","worksFor":{"@type":"Organization","name":"Conquer Technologies"},"knowsAbout":["Computer vision","Machine learning","AI systems","Business software architecture"],"sameAs":["https://www.linkedin.com/in/balajipraneethboga/"]}</script>
+<style>
+/* VOICE   plain, first person, one fact per sentence
+   IDEA    a working drawing: what Balaji brings, drawn as an exploded assembly
+   PICTURE four plates held by screws, numbered like a parts list; the contact card is the title block
+   COLOUR  sheet white, graphite ink, construction blue guides, markup red for item numbers
+   TYPE    Archivo in three widths: wide nameplate, normal reading, narrow callouts */
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo-400-800.woff2) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#1f2328;--mut:#575e67;--line:#d9dde2;--pan:#f3f5f7;--blue:#6f9bd1;--red:#c62a1f;
+--plate:#fff;--side1:#e7ebef;--side2:#d2d8de;--solid:#1f2328;--solid1:#3b4149;--solid2:#2b3037;--ease-out:cubic-bezier(.23,1,.32,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#16191d;--ink:#e9ebee;--mut:#a9b0b9;--line:#30363d;--pan:#1d2126;--blue:#7ea8db;--red:#ff7468;
+--plate:#16191d;--side1:#252a30;--side2:#30363d;--solid:#e9ebee;--solid1:#c6ccd2;--solid2:#aeb5bd}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px}
+
+/* hero */
+.hero{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:40px}
+.id{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end}
+.nm{font-size:clamp(44px,14vw,112px);font-weight:800;font-stretch:125%;line-height:.9;letter-spacing:-.012em}
+.frame{position:relative;margin:10px 10px 6px 0;width:clamp(96px,27vw,300px)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--pan)}
+.cm{position:absolute;width:12px;height:12px;border:0 solid var(--ink)}
+.cm.a{top:-8px;left:-8px;border-top-width:1.5px;border-left-width:1.5px}
+.cm.b{top:-8px;right:-8px;border-top-width:1.5px;border-right-width:1.5px}
+.cm.c{bottom:-8px;left:-8px;border-bottom-width:1.5px;border-left-width:1.5px}
+.cm.d{bottom:-8px;right:-8px;border-bottom-width:1.5px;border-right-width:1.5px}
+.role{margin-top:20px;font-size:16px;color:var(--mut)}
+.line{margin-top:10px;font-size:clamp(26px,6.9vw,44px);font-weight:720;line-height:1.1;letter-spacing:-.018em;max-width:19ch;text-wrap:balance}
+.sub{margin-top:14px;max-width:56ch}
+
+/* buttons */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:440px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);
+font:inherit;font-size:16px;font-weight:650;text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+-webkit-user-select:none;user-select:none;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.wide{grid-column:1/-1}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--pan)}.btn.primary:hover{background:var(--mut);border-color:var(--mut)}}
+
+/* sections */
+.sec{border-top:1.5px solid var(--ink);padding-top:26px;padding-bottom:44px}
+h2{font-size:clamp(27px,6vw,38px);font-weight:780;font-stretch:108%;line-height:1.08;letter-spacing:-.015em}
+.lead{margin-top:8px;color:var(--mut)}
+
+/* what I bring */
+.bring{display:grid;gap:8px;margin-top:18px}
+.draw{margin:0}
+.draw svg{display:block;width:100%}
+.callouts{list-style:none;padding:0;margin:0;counter-reset:c}
+.callouts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.callouts li::before{counter-increment:c;content:counter(c);grid-row:span 2;width:26px;height:26px;margin-top:1px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);
+display:grid;place-items:center;font-size:13px;font-weight:700}
+.callouts b{font-size:18px;font-weight:700}
+.callouts b span{font-weight:400;font-size:14px;font-stretch:88%;color:var(--mut);margin-left:6px}
+.callouts p{max-width:52ch}
+
+/* team */
+.creed{margin-top:14px;font-size:clamp(24px,6.2vw,36px);font-weight:760;font-stretch:118%;line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+.creed+p{margin-top:12px;max-width:54ch}
+.notes{margin:22px 0 0;padding:0;list-style:none;counter-reset:n;border-top:1px solid var(--line);max-width:640px}
+.notes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.notes li::before{counter-increment:n;content:counter(n) ".";font-stretch:88%;font-weight:700;color:var(--mut)}
+.h3{margin-top:26px;font-size:15px;font-weight:700;color:var(--mut)}
+
+/* shipped */
+.rev{width:100%;max-width:640px;border-collapse:collapse;margin-top:18px;font-size:16px}
+.rev th,.rev td{border:1.5px solid var(--ink);padding:9px 11px;text-align:left;vertical-align:top}
+.rev th{background:var(--pan);font-size:14px;font-weight:700}
+.rev td:first-child{white-space:nowrap;font-stretch:88%;font-weight:650;width:1%}
+
+/* talk */
+.open{list-style:none;padding:0;margin:14px 0 0;max-width:560px}
+.open p{margin:0 0 12px;max-width:56ch}
+.open li{padding:6px 0}
+.foot{padding-top:18px;padding-bottom:max(28px,env(safe-area-inset-bottom));font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+
+/* contact card */
+.cc{max-width:560px;margin-top:22px;padding:22px 20px 8px}
+.cc p{margin:0}
+.cc-n{font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.cc-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.cc-p{display:block;width:88px;height:88px;object-fit:cover;object-position:50% 18%;background:var(--pan)}
+.cc-r{margin-top:4px;color:var(--mut);font-size:15.5px;line-height:1.35}
+.cc-c{margin-top:8px;font-weight:650}
+.cc-i{display:flex;align-items:flex-start;gap:10px;margin-top:8px;font-size:15.5px;overflow-wrap:anywhere}
+.cc-h+.cc-i{margin-top:20px}
+.nw{white-space:nowrap}
+.cc-i svg{width:19px;height:19px;margin-top:2px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cc-save{margin-top:20px}
+.cc-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cc-2 .btn{border-width:1px;border-color:var(--line);font-weight:500;transition:transform 160ms var(--ease-out),border-color 160ms ease}
+.cc-2 .btn svg{color:var(--mut)}
+@media (hover:hover) and (pointer:fine){.cc-2 .btn:hover{border-color:var(--mut)}}
+.btn svg,.lk svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn svg{margin-right:9px}
+.cc-x{display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px;margin-top:18px;padding-top:6px;border-top:1px solid var(--line)}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;border:0;background:none;color:var(--mut);font:inherit;font-size:14.5px;cursor:pointer;
+touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform 160ms var(--ease-out),color 160ms ease}
+.lk:active{transform:scale(.97)}
+.lk svg{width:17px;height:17px;stroke-width:1.7}
+@media (hover:hover) and (pointer:fine){.lk:hover{color:var(--ink)}}
+.cc{border:1.5px solid var(--ink)}
+.cc-p{outline:1.5px solid var(--ink);outline-offset:4px}
+.cc-n{font-weight:800;font-stretch:108%}
+
+/* QR dialog */
+dialog{border:0;padding:0;border-radius:14px;background:#fff;color:#1f2328;width:min(340px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(10,12,15,.6)}
+.qd{padding:22px 22px 18px;text-align:center}
+.qd h2{font-size:20px;font-stretch:100%}
+.qd img{display:block;width:100%;height:auto;margin:14px 0 6px}
+.qd p{font-size:15px;color:#575e67;margin:14px 0}
+.qd .btn{border-color:#1f2328;color:#1f2328;width:100%}
+
+@media (min-width:880px){
+  .hero{padding-top:56px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 56px}
+  .hero .id{display:contents}
+  .hero .frame{grid-column:2;grid-row:1/span 5;align-self:start;width:300px;margin-top:8px}
+  .nm,.role,.line,.sub,.hero .actions{grid-column:1}
+  .bring{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  .draw{position:sticky;top:32px}
+  .sec{padding-top:34px;padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-property:opacity,color,background-color,border-color!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* drawing */
+.ax{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:6 5}
+#asm polygon{stroke-linejoin:round;stroke-width:1.25}
+#asm .o .f0{fill:var(--plate);stroke:var(--ink)}#asm .o .f1{fill:var(--side1);stroke:var(--ink)}#asm .o .f2{fill:var(--side2);stroke:var(--ink)}
+#asm .s .f0{fill:var(--solid);stroke:var(--solid)}#asm .s .f1{fill:var(--solid1);stroke:var(--solid)}#asm .s .f2{fill:var(--solid2);stroke:var(--solid)}
+#asm .o .sc{fill:none;stroke:var(--ink);stroke-width:1}#asm .s .sc{fill:var(--bg)}
+.ld{stroke:var(--ink);stroke-width:1;fill:none}.dt{fill:var(--red)}
+.bl{fill:var(--bg);stroke:var(--red);stroke-width:1.5}
+.bn{fill:var(--red);font:700 13px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}
+.lt{fill:var(--ink);font:700 15px Archivo,sans-serif;font-stretch:88%}
+.ls{fill:var(--mut);font:400 13px Archivo,sans-serif}
+#asm text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+ <div class="id">
+  <h1 class="nm">Balaji<br>Boga</h1>
+  <figure class="frame"><img src="assets/photo-320.jpg" srcset="assets/photo-320.jpg 320w, assets/photo.jpg 640w" sizes="(min-width:880px) 300px, 27vw" width="320" height="400" alt="Balaji Boga" fetchpriority="high"><span class="cm a"></span><span class="cm b"></span><span class="cm c"></span><span class="cm d"></span></figure>
+ </div>
+ <p class="role">Chief Technical Architect, Conquer Technologies</p>
+ <p class="line">I lead the team building Conquer's in-house technology ecosystem.</p>
+ <p class="sub">I decide how our systems fit together and what we build next, working side by side with sales, service and operations.</p>
+ <div class="actions"><a class="btn primary" href="assets/balaji-boga.vcf" data-vcf>Save contact</a><a class="btn" href="https://www.linkedin.com/in/balajipraneethboga/" rel="me noopener">LinkedIn</a></div>
+</header>
+
+<main>
+<section class="wrap sec" aria-labelledby="h-bring">
+ <h2 id="h-bring">What I bring</h2>
+ <p class="lead">Four layers, each resting on the one below.</p>
+ <div class="bring">
+  <figure class="draw"><svg id="asm" role="img" aria-label="Exploded drawing of four stacked plates held by screws, numbered 1 to 4 from the top, matching the list."></svg></figure>
+  <ol class="callouts">
+   <li><b>Leading tech<span>Conquer, now</span></b><p>I'm responsible for the systems Conquer runs on.</p></li>
+   <li><b>Business software<span>Connected platform</span></b><p>One connected platform, so every team works from the same customers, orders and devices.</p></li>
+   <li><b>AI at scale<span>Meta</span></b><p>At Meta, I worked on AI that understands language, and saw how very large systems, and the teams behind them, work together.</p></li>
+   <li><b>Computer vision<span>Carnegie Mellon</span></b><p>At Carnegie Mellon, I worked on computer vision that helps robots find screws and parts, so old electronics can be taken apart and recycled.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="h-team">
+ <h2 id="h-team">How we build</h2>
+ <p class="creed"><span style="white-space:nowrap">Own it. Fail early.</span> <span style="white-space:nowrap">Learn fast. Build better.</span></p>
+ <p>Ownership and experimentation are two principles I carried forward from Meta. Today, they influence how we approach problems, make decisions and build technology at Conquer.</p>
+ <h3 class="h3">In practice</h3>
+ <ol class="notes">
+  <li>Validate ideas before investing in solutions.</li>
+  <li>Make room for experimentation without compromising reliability.</li>
+  <li>Build once. Adapt many times.</li>
+  <li>Automate execution, not accountability.</li>
+  <li>Let business needs shape technology, not the other way around.</li>
+  <li>Measure progress by outcomes, not output.</li>
+ </ol>
+</section>
+
+<section class="wrap sec" aria-labelledby="h-ship">
+ <h2 id="h-ship">What we're building</h2>
+ <p class="lead">At Conquer, an Apple Premium Business Partner, we're not just enabling enterprises with technology. We're rethinking how technology can shape the business itself.</p>
+ <table class="rev"><thead><tr><th scope="col">Stage</th><th scope="col">What it means</th></tr></thead><tbody>
+  <tr><td>Rethink</td><td>Questioning conventional ways of working, simplifying business processes and building digital foundations around how people actually work.</td></tr>
+  <tr><td>Build</td><td>Creating our own ecosystem of enterprise applications, customer platforms and integrations, connecting the business from within and extending that connectivity to our customers.</td></tr>
+  <tr><td>Next</td><td>Moving from connected systems to intelligent ones. Exploring how <span style="white-space:nowrap">on-device</span> AI can bring intelligence directly into everyday business operations.</td></tr>
+ </tbody></table>
+</section>
+
+<section class="wrap sec talk" id="talk" aria-labelledby="h-talk">
+ <h2 id="h-talk">Let's talk</h2>
+ <div class="open">
+  <p>Good conversations often lead to interesting things.</p>
+  <p>I'm interested in exchanging ideas around business, engineering, artificial intelligence and the opportunities that emerge where they intersect.</p>
+  <p>Whether you're building something, exploring a new idea or simply curious about what we're doing, I'd love to hear your perspective.</p>
+ </div>
+ <div class="cc">
+  <div class="cc-h">
+   <img class="cc-p" src="assets/photo-320.jpg" width="320" height="400" alt="" loading="lazy">
+   <div><p class="cc-n">Balaji Boga</p><p class="cc-r">Chief Technical Architect</p><p class="cc-c">Conquer Technologies</p></div>
+  </div>
+  <p class="cc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg><span data-email>In the contact file</span></p>
+  <p class="cc-i" data-met hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>We met on 09 Dec 2026 at <span class="nw">Jamf Nation Live - Mumbai</span></span></p>
+  <a class="btn primary cc-save" href="assets/balaji-boga.vcf" data-vcf><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c.9-1.9 2.6-3 4.5-3s3.6 1.1 4.5 3"/></svg><span>Save my contact</span></a>
+  <div class="cc-2">
+   <a class="btn" href="https://www.linkedin.com/in/balajipraneethboga/" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16.5M8 7.6v.2M11.5 16.5v-6M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></svg><span>LinkedIn</span></a>
+   <button class="btn" type="button" data-mail><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg><span>Email me</span></button>
+  </div>
+  <div class="cc-x">
+   <button class="lk" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.9 7.4-3.7M8.3 13.1l7.4 3.7"/></svg><span class="lbl">Share profile</span></button>
+   <button class="lk" type="button" data-qr><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5V20M19.5 14h.5"/></svg><span>QR code</span></button>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap foot">Balaji Boga, 2026</footer>
+
+<dialog id="qr" aria-labelledby="qrh"><div class="qd">
+ <h2 id="qrh">Scan to open this page</h2>
+ <img src="assets/qr.svg" width="296" height="296" alt="QR code for this page">
+ <p data-qrmiss hidden>The QR code appears here once the site has its address.</p>
+ <button class="btn" type="button" data-close>Close</button>
+</div></dialog>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const ease = 'cubic-bezier(.23,1,.32,1)';
+
+/* the exploded drawing: plates separate as it scrolls into view */
+const parts = [
+  { t: 'Leading tech', d: 'Conquer, now' },
+  { t: 'Business software', d: 'Connected platform' },
+  { t: 'AI at scale', d: 'Meta' },
+  { t: 'Computer vision', d: 'Carnegie Mellon' }
+];
+const svg = document.getElementById('asm');
+const easeIO = x => x < .5 ? 4 * x * x * x : 1 - ((-2 * x + 2) ** 3) / 2;
+const f1 = n => n.toFixed(1);
+let p = reduce.matches ? 1 : 0;
+const g = {};
+const geo = () => {
+  const W = svg.clientWidth || 335, narrow = W < 520;
+  const A = narrow ? Math.round(W * .19) : Math.min(118, Math.round(W * .21));
+  const B = A * .5774, t = Math.max(7, Math.round(A * .1)), cx = A + 12;
+  const lx = cx + A + (narrow ? 26 : 40), gap = narrow ? 66 : 80, n = parts.length;
+  const ys1 = parts.map((_, i) => 16 + B + i * gap), mid = (ys1[0] + ys1[n - 1]) / 2;
+  const ys0 = parts.map((_, i) => mid + (i - (n - 1) / 2) * (t + 5));
+  Object.assign(g, { W, A, B, t, cx, lx, n, ys0, ys1, H: ys1[n - 1] + B + t + 18 });
+};
+const plate = (y, solid) => {
+  const { A, B, t, cx } = g, L = cx - A, R = cx + A, T = y - B, D = y + B;
+  let s = `<g class="${solid ? 's' : 'o'}"><polygon class="f1" points="${L},${f1(y)} ${cx},${f1(D)} ${cx},${f1(D + t)} ${L},${f1(y + t)}"/>` +
+    `<polygon class="f2" points="${cx},${f1(D)} ${R},${f1(y)} ${R},${f1(y + t)} ${cx},${f1(D + t)}"/>` +
+    `<polygon class="f0" points="${cx},${f1(T)} ${R},${f1(y)} ${cx},${f1(D)} ${L},${f1(y)}"/>`;
+  const rx = Math.max(2.2, A * .03), ry = rx * .58;
+  for (const [x, yy] of [[cx - A * .62, y], [cx + A * .62, y], [cx, y - B * .62], [cx, y + B * .62]])
+    s += `<ellipse class="sc" cx="${f1(x)}" cy="${f1(yy)}" rx="${f1(rx)}" ry="${f1(ry)}"/>`;
+  return s + '</g>';
+};
+const render = () => {
+  if (!g.ys0) geo();
+  const { W, H, cx, A, lx, n, ys0, ys1 } = g, k = easeIO(Math.min(1, Math.max(0, p)));
+  const ys = ys0.map((y0, i) => y0 + (ys1[i] - y0) * k);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  let out = `<line class="ax" x1="${cx}" y1="4" x2="${cx}" y2="${H - 4}"/>`;
+  for (let i = n - 1; i >= 0; i--) out += plate(ys[i], i === 0);
+  parts.forEach((pt, i) => {
+    const ly = ys1[i];
+    out += `<path class="ld" d="M${cx + A} ${f1(ys[i])} L${lx - 14} ${f1(ly)}"/><circle class="dt" cx="${cx + A}" cy="${f1(ys[i])}" r="2.6"/>` +
+      `<circle class="bl" cx="${lx}" cy="${f1(ly)}" r="12"/><text class="bn" x="${lx}" y="${f1(ly)}">${i + 1}</text>` +
+      `<text class="lt" x="${lx + 20}" y="${f1(ly - 3)}">${pt.t}</text><text class="ls" x="${lx + 20}" y="${f1(ly + 15)}">${pt.d}</text>`;
+  });
+  svg.innerHTML = out;
+};
+let ticking = false;
+const fromScroll = () => {
+  ticking = false;
+  if (reduce.matches) return;
+  const r = svg.getBoundingClientRect(), vh = innerHeight;
+  const np = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .5)));
+  if (Math.abs(np - p) > .001) { p = np; render(); }
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fromScroll); } }, { passive: true });
+new ResizeObserver(() => { geo(); render(); fromScroll(); }).observe(svg);
+reduce.addEventListener('change', () => { if (reduce.matches) { p = 1; render(); } else fromScroll(); });
+
+/* contact */
+const met = new URLSearchParams(location.search).get('met') === '9dec';
+if (met) {
+  document.querySelectorAll('[data-vcf]').forEach(a => { a.href = 'assets/balaji-boga-9dec.vcf'; });
+  document.querySelectorAll('[data-met]').forEach(el => { el.hidden = false; });
+}
+const mail = ['balaji.b', 'vconquer.com'].join('@');
+document.querySelectorAll('[data-email]').forEach(el => { el.textContent = mail; });
+document.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => { location.href = 'mailto:' + mail; }));
+
+const flash = (b, text) => {
+  b = b.querySelector('.lbl') || b;
+  b.dataset.label = b.dataset.label || b.textContent;
+  b.textContent = text;
+  clearTimeout(b._t);
+  b._t = setTimeout(() => { b.textContent = b.dataset.label; }, 1800);
+};
+document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+  const url = location.href.split(/[?#]/)[0];
+  if (navigator.share) { try { await navigator.share({ title: 'Balaji Boga', text: 'Chief Technical Architect, Conquer Technologies', url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(url); flash(b, 'Link copied'); } catch (e) { flash(b, 'Could not copy'); }
+}));
+
+const dlg = document.getElementById('qr');
+const qi = dlg.querySelector('img');
+const miss = () => { qi.hidden = true; dlg.querySelector('[data-qrmiss]').hidden = false; };
+qi.addEventListener('error', miss);
+if (qi.complete && !qi.naturalWidth) miss();
+let closing = null;
+const openQr = () => {
+  if (closing) { closing.cancel(); closing = null; }
+  if (!dlg.open) dlg.showModal();
+  dlg.animate(reduce.matches ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: ease });
+};
+const closeQr = () => {
+  if (closing) return;
+  closing = dlg.animate([{ opacity: 1 }, { opacity: 0, transform: reduce.matches ? 'none' : 'scale(.98)' }], { duration: 150, easing: ease, fill: 'forwards' });
+  closing.onfinish = () => { dlg.close(); closing.cancel(); closing = null; };
+};
+document.querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', openQr));
+dlg.querySelector('[data-close]').addEventListener('click', closeQr);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeQr(); });
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeQr(); });
+})();
+</script>
+</body>
+</html>

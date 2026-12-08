@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+test-results/
+playwright-report/
+# private briefs: never commit or deploy
+PORTFOLIO_MASTER_BRIEF.md
+PORTFOLIO_MOTION_ADDENDUM.md
+# local tooling and generated output
+.claude/
+.vercel/
+site/
+event/

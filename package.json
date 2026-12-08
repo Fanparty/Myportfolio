@@ -1,0 +1,13 @@
+{
+  "name": "balaji-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Personal site. Dev tooling only so far; the site framework is added after the direction is approved.",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^13.7.0",
+    "playwright": "^1.65.2",
+    "qrcode": "^1.5.4"
+  }
+}
