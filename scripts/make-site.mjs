@@ -23,7 +23,7 @@ const meta = [
   `<meta property="og:image" content="${U}/assets/og.png">`,
   '<meta property="og:image:width" content="1200">',
   '<meta property="og:image:height" content="630">',
-  '<meta property="og:image:alt" content="Balaji Boga, Chief Technical Architect, Conquer Technologies">',
+  '<meta property="og:image:alt" content="Balaji Praneeth Boga, Chief Technical Architect, Conquer Technologies">',
   '<meta name="twitter:card" content="summary_large_image">',
   '<link rel="icon" href="/favicon.ico" sizes="32x32">',
   '<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">',
@@ -54,7 +54,7 @@ h1{font:800 ${A ? '104px/.9' : '88px/1'} F;${A ? 'font-stretch:125%;' : 'letter-
 p{margin:22px 0 0;font-size:28px;color:#575e67}
 b{display:block;margin-top:14px;font:700 40px/1.12 F;color:${A ? '#1f2328' : '#2b3bff'}}
 img{width:360px;height:${A ? 450 : 360}px;object-fit:cover;${A ? 'outline:2px solid #1f2328;outline-offset:10px' : 'border-radius:50%'}}
-</style></head><body><div><h1>Balaji${A ? '<br>' : ' '}Boga</h1><p>Chief Technical Architect, Conquer Technologies</p><b>I lead the team building Conquer's in-house technology ecosystem.</b></div>
+</style></head><body><div><h1>Balaji${A ? '<br>' : ' '}Praneeth Boga</h1><p>Chief Technical Architect, Conquer Technologies</p><b>I lead the team building Conquer's in-house technology ecosystem.</b></div>
 <img src="${A ? 'photo.jpg' : 'avatar.jpg'}"></body></html>`;
 writeFileSync(site + 'assets/_og.html', card);
 const b = await chromium.launch({ channel: 'chrome', args: ['--allow-file-access-from-files'] });

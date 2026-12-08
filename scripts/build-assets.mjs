@@ -19,8 +19,8 @@ const photo = readFileSync(new URL('../assets-src/vcf-photo.jpg', import.meta.ur
 const vcard = note => [
   'BEGIN:VCARD',
   'VERSION:3.0',
-  'N:Boga;Balaji;;;',
-  'FN:Balaji Boga',
+  'N:Boga;Balaji;Praneeth;;',
+  'FN:Balaji Praneeth Boga',
   'ORG:Conquer Technologies',
   'TITLE:Chief Technical Architect',
   'EMAIL;TYPE=INTERNET,WORK:balaji.b@vconquer.com',
