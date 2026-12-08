@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Balaji Boga · Chief Technical Architect, Conquer Technologies</title>
 <meta name="description" content="I lead the team building Conquer's in-house technology ecosystem. Computer vision at Carnegie Mellon, AI at Meta, and now the software a business runs on.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181b38" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Balaji Boga">
 <meta property="og:description" content="Chief Technical Architect, Conquer Technologies. I lead the team building Conquer's in-house technology ecosystem.">
@@ -21,11 +21,24 @@
    TYPE    Red Hat Display for headlines, Red Hat Text for reading */
 @font-face{font-family:"Red Hat Display";src:url(assets/fonts/redhat-display-700-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
 @font-face{font-family:"Red Hat Text";src:url(assets/fonts/redhat-text-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
-:root{color-scheme:light dark;--bg:#fff;--ink:#16181d;--mut:#555b66;--line:#e3e5ea;--acc:#2b3bff;--del:#6f747e;--tag:#eceeff;--pan:#f5f6f8;--ease-out:cubic-bezier(.23,1,.32,1)}
-@media (prefers-color-scheme:dark){:root{--bg:#14161b;--ink:#eceef3;--mut:#a3a9b5;--line:#2a2e36;--acc:#97a0ff;--del:#8d929c;--tag:#23264a;--pan:#1b1e24}}
+:root{color-scheme:light dark;--bg:#fbfbff;--ink:#16181d;--mut:#555b66;--line:#e3e5ea;--acc:#2b3bff;--del:#6f747e;--tag:#e6e8ff;--pan:rgba(255,255,255,.74);--ease-out:cubic-bezier(.23,1,.32,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--ink:#eceef3;--mut:#a3a9b5;--line:#2a2e36;--acc:#97a0ff;--del:#8d929c;--tag:#23264a;--pan:rgba(255,255,255,.05)}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+/* colour mesh background: blue, violet, sky and peach, running the length of the page */
+body{background:
+ radial-gradient(70% 700px at 0% 0%,rgba(43,59,255,.20),transparent 70%),
+ radial-gradient(60% 600px at 100% 6%,rgba(168,85,247,.16),transparent 70%),
+ radial-gradient(70% 700px at 100% 40%,rgba(56,189,248,.14),transparent 70%),
+ radial-gradient(70% 700px at 0% 70%,rgba(43,59,255,.10),transparent 70%),
+ radial-gradient(80% 800px at 100% 100%,rgba(251,146,60,.16),transparent 70%),var(--bg)}
+@media (prefers-color-scheme:dark){body{background:
+ radial-gradient(70% 700px at 0% 0%,rgba(91,104,255,.30),transparent 70%),
+ radial-gradient(60% 600px at 100% 6%,rgba(168,85,247,.20),transparent 70%),
+ radial-gradient(70% 700px at 100% 40%,rgba(56,189,248,.12),transparent 70%),
+ radial-gradient(70% 700px at 0% 70%,rgba(91,104,255,.14),transparent 70%),
+ radial-gradient(80% 800px at 100% 100%,rgba(251,146,60,.12),transparent 70%),var(--bg)}}
 .wrap{max-width:680px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
