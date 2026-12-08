@@ -8,5 +8,4 @@ PORTFOLIO_MOTION_ADDENDUM.md
 # local tooling and generated output
 .claude/
 .vercel/
-site/
 event/
