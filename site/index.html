@@ -75,7 +75,8 @@ font:inherit;font-size:16px;font-weight:600;text-decoration:none;text-align:cent
 h2{font:800 clamp(25px,6.4vw,32px)/1.1 "Red Hat Display",sans-serif;letter-spacing:-.015em}
 .rel{margin-top:18px}
 .rel+.rel{margin-top:28px}
-.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center}
+.rh h3,.rh .pl{grid-column:2}
 .vt{font:700 13px "Red Hat Text",sans-serif;padding:3px 8px;border-radius:5px;background:var(--tag);color:var(--acc)}
 .rh h3{font:700 20px/1.2 "Red Hat Display",sans-serif}
 .rh span{font-size:14.5px;color:var(--mut)}
@@ -160,7 +161,7 @@ dialog::backdrop{background:rgba(10,12,18,.6)}
 <section class="wrap sec" aria-labelledby="h-new">
  <h2 id="h-new">What we're building</h2>
  <article class="rel">
-  <div class="rh"><span class="vt">v3</span><h3>Today</h3><span>Conquer Technologies</span></div>
+  <div class="rh"><span class="vt">v3</span><h3>Today</h3><span class="pl">Conquer Technologies</span></div>
   <p class="co">At Conquer, an Apple Premium Business Partner, we're not just enabling enterprises with technology. We're rethinking how technology can shape the business itself.</p>
   <ul class="rn">
    <li><b>Rethink</b><span>Questioning conventional ways of working, simplifying business processes and building digital foundations around how people actually work.</span></li>
@@ -173,14 +174,14 @@ dialog::backdrop{background:rgba(10,12,18,.6)}
 <section class="wrap sec" aria-labelledby="h-old">
  <h2 id="h-old">Earlier versions</h2>
  <article class="rel">
-  <div class="rh"><span class="vt">v2</span><h3>AI at scale</h3><span>Meta</span></div>
+  <div class="rh"><span class="vt">v2</span><h3>AI at scale</h3><span class="pl">Meta</span></div>
   <ul class="rn">
    <li><b>Worked on</b><span>The intersection of human language and machine intelligence, working on how AI systems understand, interpret and respond to the complexity of human communication.</span></li>
    <li><b>Learned</b><span>That building technology is one challenge; making it reliable, scalable and meaningful in the real world is another. An experience that shaped how I think about systems, teams and execution.</span></li>
   </ul>
  </article>
  <article class="rel">
-  <div class="rh"><span class="vt">v1</span><h3>Engineering intelligence</h3><span>Carnegie Mellon</span></div>
+  <div class="rh"><span class="vt">v1</span><h3>Engineering intelligence</h3><span class="pl">Carnegie Mellon</span></div>
   <ul class="rn">
    <li><b>Worked on</b><span>Teaching machines to make sense of the physical world. Applying computer vision to robotic disassembly and exploring how intelligent systems can contribute to sustainable engineering.</span></li>
    <li><b>Learned</b><span>To think beyond the boundaries of a single discipline, question assumptions and approach complex problems through a combination of engineering, research and experimentation.</span></li>
