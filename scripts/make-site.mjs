@@ -24,7 +24,10 @@ const meta = [
   '<meta property="og:image:width" content="1200">',
   '<meta property="og:image:height" content="630">',
   '<meta property="og:image:alt" content="Balaji Boga, Chief Technical Architect, Conquer Technologies">',
-  '<meta name="twitter:card" content="summary_large_image">'
+  '<meta name="twitter:card" content="summary_large_image">',
+  '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+  '<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 ].join('\n');
 writeFileSync(site + 'index.html', readFileSync(proto + `${d}.html`, 'utf8').replace('<!--SITE_META-->', meta));
 
@@ -59,6 +62,39 @@ const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 await pg.goto('file://' + site + 'assets/_og.html');
 await pg.evaluate(() => document.fonts.ready);
 await pg.screenshot({ path: site + 'assets/og.png' });
-await b.close();
 rmSync(site + 'assets/_og.html');
+
+// Tab and home-screen icons: a white B in the headline font on the design's colour.
+const icon = (s, round) => `<!DOCTYPE html><html><head><style>
+@font-face{font-family:F;src:url(${A ? 'fonts/archivo-400-800.woff2' : 'fonts/redhat-display-700-800.woff2'});font-weight:400 800;${A ? 'font-stretch:75% 125%;' : ''}}
+html,body{margin:0;background:transparent}
+div{width:${s}px;height:${s}px;border-radius:${round ? Math.round(s * .22) : 0}px;background:${A ? '#1f2328' : 'linear-gradient(135deg,#2b3bff,#7c5cff)'};color:#fff;display:grid;place-items:center;font:800 ${Math.round(s * .72)}px/1 F;${A ? 'font-stretch:125%;' : ''}}
+</style></head><body><div>B</div></body></html>`;
+const shot = async (s, round, path) => {
+  writeFileSync(site + 'assets/_icon.html', icon(s, round));
+  const p = await b.newPage({ viewport: { width: s, height: s } });
+  await p.goto('file://' + site + 'assets/_icon.html');
+  await p.evaluate(() => document.fonts.ready);
+  const buf = await p.screenshot({ path, omitBackground: true });
+  await p.close();
+  return buf;
+};
+const png16 = await shot(16, true), png32 = await shot(32, true);
+await shot(192, true, site + 'assets/icon-192.png');
+await shot(180, false, site + 'apple-touch-icon.png'); // iPhone rounds the corners itself
+// favicon.ico: an icon directory holding the 16 and 32 px PNGs
+const ico = imgs => {
+  const head = Buffer.alloc(6 + 16 * imgs.length);
+  head.writeUInt16LE(1, 2); head.writeUInt16LE(imgs.length, 4);
+  let off = head.length;
+  imgs.forEach(([s, buf], i) => {
+    const e = 6 + 16 * i;
+    head.writeUInt8(s, e); head.writeUInt8(s, e + 1); head.writeUInt16LE(1, e + 4); head.writeUInt16LE(32, e + 6);
+    head.writeUInt32LE(buf.length, e + 8); head.writeUInt32LE(off, e + 12); off += buf.length;
+  });
+  return Buffer.concat([head, ...imgs.map(x => x[1])]);
+};
+writeFileSync(site + 'favicon.ico', ico([[16, png16], [32, png32]]));
+rmSync(site + 'assets/_icon.html');
+await b.close();
 console.log('site/ ready for', U);
